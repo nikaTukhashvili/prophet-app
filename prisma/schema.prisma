@@ -1,0 +1,181 @@
+// [pro]phet - prophet-mvp-architecture.md Section 4
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum EventType {
+  BINARY
+  MULTI
+  RANGE
+}
+
+enum EventStatus {
+  PROPOSED
+  ACTIVE
+  CLOSED
+  RESOLVED
+  CANCELLED
+}
+
+enum BetResult {
+  PENDING
+  WON
+  LOST
+  CANCELLED
+}
+
+enum NotificationType {
+  BET_RESOLVED
+  EVENT_APPROVED
+  EVENT_REJECTED
+  COMMENT_REPLY
+  ACHIEVEMENT
+  POINTS_ADDED
+}
+
+enum AchievementTier {
+  BRONZE
+  SILVER
+  GOLD
+}
+
+model User {
+  id              String   @id @default(uuid())
+  email           String   @unique
+  passwordHash    String
+  displayName     String
+  avatarUrl       String?
+  role            UserRole @default(USER)
+  points          Int      @default(1000)
+  purchasedPoints Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  createdEvents   Event[]         @relation("CreatedBy")
+  bets            Bet[]
+  comments        Comment[]
+  notifications   Notification[]
+  userAchievements UserAchievement[]
+}
+
+model Category {
+  id        String   @id @default(uuid())
+  name      String
+  slug      String   @unique
+  icon      String?
+  isDefault Boolean  @default(false)
+
+  events    Event[]
+}
+
+model Event {
+  id                 String       @id @default(uuid())
+  title              String
+  description        String?
+  imageUrl           String?
+  categoryId         String
+  type               EventType
+  status             EventStatus  @default(PROPOSED)
+  resolutionCriteria String?
+  resolvedOutcome    String?
+  closesAt           DateTime
+  resolvesAt         DateTime?
+  createdById        String
+  resolvedById       String?
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+
+  category   Category     @relation(fields: [categoryId], references: [id])
+  createdBy  User         @relation("CreatedBy", fields: [createdById], references: [id])
+  options    EventOption[]
+  bets       Bet[]
+  comments   Comment[]
+}
+
+model EventOption {
+  id        String   @id @default(uuid())
+  eventId   String
+  label     String
+  sortOrder Int      @default(0)
+  isCorrect Boolean  @default(false)
+
+  event Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  bets  Bet[]
+}
+
+model Bet {
+  id        String    @id @default(uuid())
+  userId    String
+  eventId   String
+  optionId  String
+  amount    Int
+  result    BetResult @default(PENDING)
+  payout    Int       @default(0)
+  createdAt DateTime  @default(now())
+
+  user   User        @relation(fields: [userId], references: [id])
+  event  Event       @relation(fields: [eventId], references: [id])
+  option EventOption @relation(fields: [optionId], references: [id])
+}
+
+model Comment {
+  id        String   @id @default(uuid())
+  eventId   String
+  userId    String
+  parentId  String?
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  event  Event   @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id])
+  parent Comment?  @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies Comment[] @relation("CommentReplies")
+}
+
+model Achievement {
+  id          String          @id @default(uuid())
+  key         String          @unique
+  name        String
+  description String?
+  icon        String?
+  tier        AchievementTier
+
+  userAchievements UserAchievement[]
+}
+
+model UserAchievement {
+  id            String   @id @default(uuid())
+  userId        String
+  achievementId String
+  unlockedAt    DateTime @default(now())
+  metadata      Json?
+
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievement Achievement @relation(fields: [achievementId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, achievementId])
+}
+
+model Notification {
+  id        String           @id @default(uuid())
+  userId    String
+  type      NotificationType
+  title     String
+  body      String?
+  link      String?
+  isRead    Boolean          @default(false)
+  createdAt DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

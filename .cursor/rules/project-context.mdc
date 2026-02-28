@@ -1,0 +1,19 @@
+---
+description: [pro]phet project context, tech stack, and architecture reference
+alwaysApply: true
+---
+
+# [pro]phet Project Context
+
+**App:** Private prediction market for friends (Polymarket-inspired, virtual currency only)
+
+**Tech Stack:** Next.js 14 (App Router), TypeScript, PostgreSQL, Prisma, NextAuth.js (Credentials + JWT), Tailwind CSS, SWR, Zod, Vercel, Neon
+
+**Key Conventions:**
+- Dark mode only: navy/charcoal backgrounds, white/gray text
+- Auth: JWT sessions, roles USER/ADMIN, first user seeded as admin
+- Points: 1,000 starting balance, proportional pool payouts
+- Event types: BINARY, MULTI, RANGE
+- Event lifecycle: PROPOSED → ACTIVE → CLOSED → RESOLVED (or CANCELLED)
+
+**Reference:** See `prophet-mvp-architecture.md` for full schema, API routes, and feature specs.

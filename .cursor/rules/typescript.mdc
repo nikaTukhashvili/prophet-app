@@ -1,0 +1,20 @@
+---
+description: TypeScript and API conventions for [pro]phet
+globs: **/*.ts
+alwaysApply: false
+---
+
+# TypeScript & API Conventions
+
+- Use strict TypeScript. No `any` without justification.
+- Validate all API inputs with Zod schemas in `src/lib/validators.ts`.
+- Return `NextResponse.json()` with proper status codes (200, 201, 400, 401, 403, 404, 500).
+- Use Prisma client singleton from `src/lib/prisma.ts` (never create new instances).
+- Handle errors: log and return user-friendly messages; never expose stack traces.
+
+```typescript
+// API route pattern
+const schema = z.object({ eventId: z.string().uuid(), amount: z.number().min(10) });
+const parsed = schema.safeParse(await request.json());
+if (!parsed.success) return NextResponse.json({ error: parsed.error.message }, { status: 400 });
+```

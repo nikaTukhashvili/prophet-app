@@ -1,0 +1,13 @@
+---
+description: API route structure and auth patterns for [pro]phet
+globs: src/app/api/**/*.ts
+alwaysApply: false
+---
+
+# API Route Conventions
+
+- All routes under `src/app/api/`. Use Route Handlers (GET, POST, PATCH, DELETE).
+- Protected routes: call `getServerSession(authOptions)` and return 401 if no session.
+- Admin routes: check `session.user.role === "ADMIN"` and return 403 if not admin.
+- Use Zod for request body validation. Return `{ error: string }` on validation failure.
+- Reference `prophet-mvp-architecture.md` Section 7 for full API route map.

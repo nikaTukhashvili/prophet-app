@@ -1,0 +1,14 @@
+---
+description: Prisma schema and migration conventions for [pro]phet
+globs: prisma/**/*
+alwaysApply: false
+---
+
+# Prisma Conventions
+
+- Schema in `prisma/schema.prisma`. Use UUID for primary keys.
+- Enums: UserRole, EventType, EventStatus, BetResult, NotificationType, AchievementTier.
+- Relations: define both sides. Use `@relation` with proper `references` and `fields`.
+- Migrations: `prisma migrate dev` for local; `prisma migrate deploy` for production.
+- Seed: `prisma/seed.ts` for categories, achievements, and first admin user.
+- Reference `prophet-mvp-architecture.md` Section 4 for full schema.

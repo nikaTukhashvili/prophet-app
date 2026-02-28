@@ -1,0 +1,13 @@
+---
+description: Docker and container conventions for [pro]phet
+globs: Dockerfile*, docker-compose*.yml, .dockerignore
+alwaysApply: false
+---
+
+# Docker Conventions
+
+- Use multi-stage builds: build stage for Next.js, minimal runtime stage.
+- PostgreSQL in docker-compose for local dev; Neon for production (Vercel).
+- Environment: DATABASE_URL from compose service; NEXTAUTH_SECRET, NEXTAUTH_URL in .env.
+- Run migrations on app startup or via separate init container.
+- .dockerignore: node_modules, .next, .git, .env.local (secrets via env).

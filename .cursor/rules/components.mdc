@@ -1,0 +1,13 @@
+---
+description: React/Next.js component patterns for [pro]phet
+globs: **/*.tsx
+alwaysApply: false
+---
+
+# Component Conventions
+
+- Functional components only. Use `"use client"` only when needed (hooks, interactivity).
+- Data fetching: SWR for client-side; server components + fetch for initial load when appropriate.
+- Styling: Tailwind CSS. Dark theme: `bg-slate-900`, `text-slate-100`, accent colors for CTAs.
+- Colocate components: `components/events/`, `components/betting/`, `components/layout/`.
+- Use `UserAvatar` with fallback to initials. Use `CategoryFilter` pills for event filtering.
