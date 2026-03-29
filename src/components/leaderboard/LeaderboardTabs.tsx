@@ -25,7 +25,7 @@ export function LeaderboardTabs({
 
   return (
     <div className="space-y-4">
-      <div className="flex gap-2">
+      <div className="flex gap-1.5">
         {periodTabs.map((tab) => {
           const params = new URLSearchParams(searchParams);
           params.set("period", tab.value);
@@ -34,10 +34,10 @@ export function LeaderboardTabs({
             <Link
               key={tab.value}
               href={`${base}?${params.toString()}`}
-              className={`rounded-lg px-4 py-2 text-sm font-medium transition ${
+              className={`rounded-lg px-4 py-2 font-display text-sm font-medium transition-all ${
                 period === tab.value
-                  ? "bg-blue-600 text-white"
-                  : "bg-slate-800 text-slate-400 hover:bg-slate-700 hover:text-slate-200"
+                  ? "bg-accent/15 text-accent"
+                  : "bg-surface-3 text-ink-secondary hover:bg-surface-4 hover:text-ink"
               }`}
             >
               {tab.label}
@@ -45,14 +45,16 @@ export function LeaderboardTabs({
           );
         })}
       </div>
-      <div className="flex flex-wrap gap-2">
-        <span className="text-sm text-slate-500">Category:</span>
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="font-display text-xs font-semibold uppercase tracking-wider text-ink-muted">
+          Category:
+        </span>
         <Link
           href={`${base}?period=${period}`}
-          className={`rounded-full px-3 py-1 text-sm ${
+          className={`rounded-md px-3 py-1 text-sm transition-all ${
             !categoryId
-              ? "bg-slate-600 text-slate-100"
-              : "bg-slate-800 text-slate-400 hover:bg-slate-700"
+              ? "bg-surface-4 font-medium text-ink"
+              : "text-ink-muted hover:bg-surface-3 hover:text-ink-secondary"
           }`}
         >
           All
@@ -64,10 +66,10 @@ export function LeaderboardTabs({
             <Link
               key={c.id}
               href={`${base}?${params.toString()}`}
-              className={`rounded-full px-3 py-1 text-sm ${
+              className={`rounded-md px-3 py-1 text-sm transition-all ${
                 categoryId === c.id
-                  ? "bg-slate-600 text-slate-100"
-                  : "bg-slate-800 text-slate-400 hover:bg-slate-700"
+                  ? "bg-surface-4 font-medium text-ink"
+                  : "text-ink-muted hover:bg-surface-3 hover:text-ink-secondary"
               }`}
             >
               {c.name}

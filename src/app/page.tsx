@@ -36,31 +36,55 @@ export default async function HomePage({
   return (
     <div className="min-h-screen">
       <Header />
-      <main className="mx-auto min-w-0 max-w-6xl px-3 py-6 sm:px-4">
-        <h1 className="mb-4 text-2xl font-bold text-slate-100">Active Markets</h1>
-        <Suspense fallback={<div className="h-10 animate-pulse rounded bg-slate-800" />}>
+      <main className="mx-auto min-w-0 max-w-6xl px-4 py-8 sm:px-6">
+        <div className="mb-8">
+          <h1 className="page-title">Active Markets</h1>
+          <p className="mt-1.5 text-sm text-ink-secondary">
+            Browse open predictions and place your bets
+          </p>
+        </div>
+
+        <Suspense
+          fallback={
+            <div className="h-10 animate-pulse rounded-lg bg-surface-3" />
+          }
+        >
           <CategoryFilter categories={categories} />
         </Suspense>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {eventsWithPool.length === 0 ? (
-            <p className="col-span-full py-12 text-center text-slate-500">
-              No active markets.{" "}
-              <a href="/events/propose" className="text-blue-400 hover:underline">
+            <div className="col-span-full flex flex-col items-center py-20 text-center">
+              <div className="mb-4 rounded-2xl bg-surface-3 p-4">
+                <svg className="h-8 w-8 text-ink-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+                </svg>
+              </div>
+              <p className="text-ink-secondary">No active markets yet</p>
+              <a
+                href="/events/propose"
+                className="btn-primary mt-4"
+              >
                 Propose one
               </a>
-            </p>
+            </div>
           ) : (
-            eventsWithPool.map((event) => (
-              <EventCard
+            eventsWithPool.map((event, i) => (
+              <div
                 key={event.id}
-                id={event.id}
-                title={event.title}
-                category={event.category}
-                closesAt={event.closesAt}
-                totalPool={event.totalPool}
-                betCount={event.betCount}
-                status={event.status}
-              />
+                className="animate-slide-up"
+                style={{ animationDelay: `${i * 50}ms`, animationFillMode: "both" }}
+              >
+                <EventCard
+                  id={event.id}
+                  title={event.title}
+                  category={event.category}
+                  closesAt={event.closesAt}
+                  totalPool={event.totalPool}
+                  betCount={event.betCount}
+                  status={event.status}
+                />
+              </div>
             ))
           )}
         </div>

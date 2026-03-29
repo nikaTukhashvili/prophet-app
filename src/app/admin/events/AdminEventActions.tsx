@@ -21,9 +21,10 @@ export function AdminEventActions({
   async function action(action: "approve" | "reject" | "resolve" | "cancel") {
     setLoading(action);
     try {
-      const body = action === "resolve" && resolveOption
-        ? { optionId: resolveOption }
-        : undefined;
+      const body =
+        action === "resolve" && resolveOption
+          ? { optionId: resolveOption }
+          : undefined;
       const res = await fetch(`/api/events/${eventId}/${action}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -46,14 +47,14 @@ export function AdminEventActions({
         <button
           onClick={() => action("approve")}
           disabled={!!loading}
-          className="rounded bg-emerald-600 px-3 py-1.5 text-sm text-white hover:bg-emerald-700 disabled:opacity-50"
+          className="btn-primary bg-accent px-3 py-1.5 text-xs"
         >
           {loading === "approve" ? "..." : "Approve"}
         </button>
         <button
           onClick={() => action("reject")}
           disabled={!!loading}
-          className="rounded bg-red-600 px-3 py-1.5 text-sm text-white hover:bg-red-700 disabled:opacity-50"
+          className="rounded-lg bg-danger px-3 py-1.5 font-display text-xs font-semibold text-white transition-all hover:brightness-110 disabled:opacity-50"
         >
           {loading === "reject" ? "..." : "Reject"}
         </button>
@@ -69,17 +70,19 @@ export function AdminEventActions({
             <select
               value={resolveOption}
               onChange={(e) => setResolveOption(e.target.value)}
-              className="rounded border border-slate-600 bg-slate-900 px-2 py-1 text-sm text-slate-100"
+              className="input-field w-auto text-xs"
             >
               <option value="">Select outcome...</option>
               {options.map((o) => (
-                <option key={o.id} value={o.id}>{o.label}</option>
+                <option key={o.id} value={o.id}>
+                  {o.label}
+                </option>
               ))}
             </select>
             <button
               onClick={() => action("resolve")}
               disabled={!!loading || !resolveOption}
-              className="rounded bg-emerald-600 px-3 py-1.5 text-sm text-white hover:bg-emerald-700 disabled:opacity-50"
+              className="btn-primary px-3 py-1.5 text-xs"
             >
               {loading === "resolve" ? "..." : "Resolve"}
             </button>
@@ -88,7 +91,7 @@ export function AdminEventActions({
         <button
           onClick={() => action("cancel")}
           disabled={!!loading}
-          className="rounded bg-slate-600 px-3 py-1.5 text-sm text-slate-100 hover:bg-slate-500 disabled:opacity-50"
+          className="btn-secondary px-3 py-1.5 text-xs"
         >
           {loading === "cancel" ? "..." : "Cancel"}
         </button>

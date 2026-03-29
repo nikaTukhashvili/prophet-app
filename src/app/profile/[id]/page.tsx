@@ -49,69 +49,93 @@ export default async function ProfilePage({
 
   const settled = bets.filter((b) => b.result !== "PENDING");
   const totalWagered = settled.reduce((s, b) => s + b.amount, 0);
-  const totalEarnings = settled.filter((b) => b.result === "WON").reduce((s, b) => s + b.payout, 0);
+  const totalEarnings = settled
+    .filter((b) => b.result === "WON")
+    .reduce((s, b) => s + b.payout, 0);
   const profit = totalEarnings - totalWagered;
   const correctCount = settled.filter((b) => b.result === "WON").length;
-  const accuracy = settled.length > 0 ? (correctCount / settled.length) * 100 : 0;
+  const accuracy =
+    settled.length > 0 ? (correctCount / settled.length) * 100 : 0;
 
-  const isOwnProfile = session?.user && (session.user as { id?: string }).id === id;
+  const isOwnProfile =
+    session?.user && (session.user as { id?: string }).id === id;
 
   return (
     <div className="min-h-screen">
       <Header />
-      <main className="mx-auto min-w-0 max-w-4xl px-3 py-6 sm:px-4">
-        <div className="rounded-lg border border-slate-700 bg-slate-800/50 p-6">
-          <div className="flex items-center gap-4">
+      <main className="mx-auto min-w-0 max-w-4xl px-4 py-8 sm:px-6">
+        {/* Profile Header */}
+        <div className="card animate-fade-in p-6 sm:p-8">
+          <div className="flex items-center gap-5">
             {user.avatarUrl ? (
               <img
                 src={user.avatarUrl}
                 alt=""
-                className="h-16 w-16 rounded-full"
+                className="h-18 w-18 rounded-2xl sm:h-20 sm:w-20"
               />
             ) : (
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-slate-600 text-2xl font-medium text-slate-300">
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-accent/20 to-accent/5 font-display text-2xl font-bold text-accent sm:h-20 sm:w-20 sm:text-3xl">
                 {user.displayName.slice(0, 2).toUpperCase()}
               </div>
             )}
             <div>
-              <h1 className="text-2xl font-bold text-slate-100">{user.displayName}</h1>
-              <p className="text-slate-500">
-                {settled.length} settled bets • Joined {formatDate(user.createdAt)}
+              <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+                {user.displayName}
+              </h1>
+              <p className="mt-1 text-sm text-ink-muted">
+                {settled.length} settled bets · Joined{" "}
+                {formatDate(user.createdAt)}
               </p>
             </div>
           </div>
 
-          <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            <div className="rounded bg-slate-900/50 p-3">
-              <p className="text-sm text-slate-500">Points</p>
-              <p className="text-xl font-bold text-slate-100">{user.points}</p>
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="stat-card">
+              <p className="font-display text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                Points
+              </p>
+              <p className="mt-1 font-display text-2xl font-bold text-ink">
+                {user.points.toLocaleString()}
+              </p>
             </div>
             {user.purchasedPoints > 0 && (
-              <div className="rounded bg-slate-900/50 p-3">
-                <p className="text-sm text-slate-500">Purchased</p>
-                <p className="text-xl font-bold text-slate-400">{user.purchasedPoints}</p>
+              <div className="stat-card">
+                <p className="font-display text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                  Purchased
+                </p>
+                <p className="mt-1 font-display text-2xl font-bold text-ink-secondary">
+                  {user.purchasedPoints.toLocaleString()}
+                </p>
               </div>
             )}
-            <div className="rounded bg-slate-900/50 p-3">
-              <p className="text-sm text-slate-500">Profit</p>
+            <div className="stat-card">
+              <p className="font-display text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                Profit
+              </p>
               <p
-                className={`text-xl font-bold ${
-                  profit >= 0 ? "text-emerald-400" : "text-red-400"
+                className={`mt-1 font-display text-2xl font-bold ${
+                  profit >= 0 ? "text-accent" : "text-danger"
                 }`}
               >
                 {profit >= 0 ? "+" : ""}
                 {profit} pts
               </p>
             </div>
-            <div className="rounded bg-slate-900/50 p-3">
-              <p className="text-sm text-slate-500">Accuracy</p>
-              <p className="text-xl font-bold text-slate-100">
+            <div className="stat-card">
+              <p className="font-display text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                Accuracy
+              </p>
+              <p className="mt-1 font-display text-2xl font-bold text-ink">
                 {Math.round(accuracy * 10) / 10}%
               </p>
             </div>
-            <div className="rounded bg-slate-900/50 p-3">
-              <p className="text-sm text-slate-500">Bets</p>
-              <p className="text-xl font-bold text-slate-100">{bets.length}</p>
+            <div className="stat-card">
+              <p className="font-display text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                Total Bets
+              </p>
+              <p className="mt-1 font-display text-2xl font-bold text-ink">
+                {bets.length}
+              </p>
             </div>
           </div>
         </div>
@@ -122,11 +146,12 @@ export default async function ProfilePage({
           </div>
         )}
 
+        {/* Achievements */}
         <div className="mt-8 flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-slate-100">Achievements</h2>
+          <h2 className="section-title">Achievements</h2>
           <Link
             href="/achievements"
-            className="text-sm text-blue-400 hover:underline"
+            className="text-sm font-medium text-accent hover:text-accent/80"
           >
             View all
           </Link>
@@ -146,57 +171,67 @@ export default async function ProfilePage({
             ))}
           </div>
         ) : (
-          <p className="mt-4 text-sm text-slate-500">
+          <p className="mt-4 text-sm text-ink-muted">
             No badges yet. Place bets and win to unlock achievements.
           </p>
         )}
 
-        <h2 className="mt-8 mb-4 text-lg font-semibold text-slate-100">Recent bets</h2>
+        {/* Recent Bets */}
+        <h2 className="section-title mb-4 mt-8">Recent bets</h2>
         {bets.length === 0 ? (
-          <p className="text-slate-500">
+          <p className="text-ink-muted">
             No bets yet.
             {isOwnProfile && (
               <>
                 {" "}
-                <Link href="/" className="text-blue-400 hover:underline">
+                <Link
+                  href="/"
+                  className="font-medium text-accent hover:text-accent/80"
+                >
                   Browse markets
                 </Link>
               </>
             )}
           </p>
         ) : (
-          <div className="space-y-3">
-            {bets.map((bet) => (
-              <Link
-                key={bet.id}
-                href={`/events/${bet.eventId}`}
-                className="block rounded-lg border border-slate-700 bg-slate-800/50 p-4 transition hover:border-slate-600"
-              >
-                <div className="flex items-start justify-between">
-                  <div>
-                    <p className="font-medium text-slate-100">{bet.event.title}</p>
-                    <p className="text-sm text-slate-500">
-                      {bet.option.label} • {bet.amount} pts
-                    </p>
-                    <p className="text-xs text-slate-600">{formatDate(bet.createdAt)}</p>
+          <div className="space-y-2">
+            {bets.map((bet) => {
+              const badgeCls =
+                bet.result === "PENDING"
+                  ? "badge-pending"
+                  : bet.result === "WON"
+                    ? "badge-won"
+                    : bet.result === "LOST"
+                      ? "badge-lost"
+                      : "badge-neutral";
+              return (
+                <Link
+                  key={bet.id}
+                  href={`/events/${bet.eventId}`}
+                  className="card-hover block p-4"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="font-display text-sm font-semibold text-ink">
+                        {bet.event.title}
+                      </p>
+                      <p className="mt-1 text-sm text-ink-muted">
+                        {bet.option.label} · {bet.amount} pts
+                      </p>
+                      <p className="mt-0.5 text-xs text-ink-faint">
+                        {formatDate(bet.createdAt)}
+                      </p>
+                    </div>
+                    <span className={badgeCls}>
+                      {bet.result}
+                      {bet.result === "WON" &&
+                        bet.payout > 0 &&
+                        ` +${bet.payout}`}
+                    </span>
                   </div>
-                  <span
-                    className={`rounded px-2 py-0.5 text-xs font-medium ${
-                      bet.result === "PENDING"
-                        ? "bg-amber-900/50 text-amber-400"
-                        : bet.result === "WON"
-                          ? "bg-emerald-900/50 text-emerald-400"
-                          : bet.result === "LOST"
-                            ? "bg-red-900/50 text-red-400"
-                            : "bg-slate-600 text-slate-400"
-                    }`}
-                  >
-                    {bet.result}
-                    {bet.result === "WON" && bet.payout > 0 && ` +${bet.payout}`}
-                  </span>
-                </div>
-              </Link>
-            ))}
+                </Link>
+              );
+            })}
           </div>
         )}
       </main>

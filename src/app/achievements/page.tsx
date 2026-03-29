@@ -26,27 +26,56 @@ export default async function AchievementsPage() {
     ])
   );
 
+  const unlockedCount = userAchievements.length;
+
   return (
     <div className="min-h-screen">
       <Header />
-      <main className="mx-auto max-w-4xl px-4 py-6">
-        <h1 className="mb-6 text-2xl font-bold text-slate-100">Achievements</h1>
-        <p className="mb-8 text-slate-400">
-          Unlock badges by winning bets, building streaks, and mastering categories.
-        </p>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
-          {achievements.map((a) => {
+      <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+        <div className="mb-8">
+          <h1 className="page-title">Achievements</h1>
+          <p className="mt-1.5 text-sm text-ink-secondary">
+            Unlock badges by winning bets, building streaks, and mastering
+            categories.
+          </p>
+          {achievements.length > 0 && (
+            <div className="mt-3 flex items-center gap-2">
+              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-4">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-gold to-amber-400 transition-all duration-500"
+                  style={{
+                    width: `${(unlockedCount / achievements.length) * 100}%`,
+                  }}
+                />
+              </div>
+              <span className="font-display text-xs font-semibold text-ink-muted">
+                {unlockedCount}/{achievements.length}
+              </span>
+            </div>
+          )}
+        </div>
+
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+          {achievements.map((a, i) => {
             const u = unlockedByKey.get(a.key);
             return (
-              <AchievementBadge
+              <div
                 key={a.id}
-                name={a.name}
-                description={a.description}
-                icon={a.icon}
-                tier={a.tier}
-                unlocked={!!u}
-                unlockedAt={u?.unlockedAt ?? null}
-              />
+                className="animate-slide-up"
+                style={{
+                  animationDelay: `${i * 40}ms`,
+                  animationFillMode: "both",
+                }}
+              >
+                <AchievementBadge
+                  name={a.name}
+                  description={a.description}
+                  icon={a.icon}
+                  tier={a.tier}
+                  unlocked={!!u}
+                  unlockedAt={u?.unlockedAt ?? null}
+                />
+              </div>
             );
           })}
         </div>

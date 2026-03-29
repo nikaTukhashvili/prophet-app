@@ -29,7 +29,12 @@ async function getLeaderboard(period: string, categoryId?: string) {
     },
     include: {
       user: {
-        select: { id: true, displayName: true, avatarUrl: true, purchasedPoints: true },
+        select: {
+          id: true,
+          displayName: true,
+          avatarUrl: true,
+          purchasedPoints: true,
+        },
       },
     },
   });
@@ -37,7 +42,12 @@ async function getLeaderboard(period: string, categoryId?: string) {
   const byUser = new Map<
     string,
     {
-      user: { id: string; displayName: string; avatarUrl: string | null; purchasedPoints: number };
+      user: {
+        id: string;
+        displayName: string;
+        avatarUrl: string | null;
+        purchasedPoints: number;
+      };
       totalWagered: number;
       totalEarnings: number;
       correctCount: number;
@@ -72,9 +82,14 @@ async function getLeaderboard(period: string, categoryId?: string) {
   const rows = Array.from(byUser.values())
     .map((row) => {
       const profit = row.totalEarnings - row.totalWagered;
-      const denominator = Math.max(1, row.totalWagered - row.user.purchasedPoints);
-      const rating = row.totalWagered > 0 ? row.totalEarnings / denominator : 0;
-      const accuracy = row.totalBets > 0 ? (row.correctCount / row.totalBets) * 100 : 0;
+      const denominator = Math.max(
+        1,
+        row.totalWagered - row.user.purchasedPoints
+      );
+      const rating =
+        row.totalWagered > 0 ? row.totalEarnings / denominator : 0;
+      const accuracy =
+        row.totalBets > 0 ? (row.correctCount / row.totalBets) * 100 : 0;
       return {
         userId: row.user.id,
         displayName: row.user.displayName,
@@ -107,9 +122,17 @@ export default async function LeaderboardPage({
   return (
     <div className="min-h-screen">
       <Header />
-      <main className="mx-auto min-w-0 max-w-4xl px-3 py-6 sm:px-4">
-        <h1 className="mb-6 text-2xl font-bold text-slate-100">Leaderboard</h1>
-        <Suspense fallback={<div className="h-10 animate-pulse rounded bg-slate-800" />}>
+      <main className="mx-auto min-w-0 max-w-4xl px-4 py-8 sm:px-6">
+        <h1 className="page-title mb-2">Leaderboard</h1>
+        <p className="mb-8 text-sm text-ink-secondary">
+          Top predictors ranked by profit
+        </p>
+
+        <Suspense
+          fallback={
+            <div className="h-10 animate-pulse rounded-lg bg-surface-3" />
+          }
+        >
           <LeaderboardTabs
             period={period}
             categoryId={categoryId}
@@ -119,7 +142,9 @@ export default async function LeaderboardPage({
         <div className="mt-6">
           <LeaderboardTable
             rows={rows}
-            currentUserId={session?.user ? (session.user as { id?: string }).id : null}
+            currentUserId={
+              session?.user ? (session.user as { id?: string }).id : null
+            }
           />
         </div>
       </main>

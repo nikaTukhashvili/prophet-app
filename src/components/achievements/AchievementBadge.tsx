@@ -7,6 +7,12 @@ export type AchievementBadgeProps = {
   unlockedAt?: string | null;
 };
 
+const TIER_STYLES: Record<string, string> = {
+  GOLD: "border-gold/40 bg-gold/10",
+  SILVER: "border-ink-muted/30 bg-surface-4/50",
+  BRONZE: "border-amber-700/30 bg-amber-950/20",
+};
+
 export function AchievementBadge({
   name,
   description,
@@ -16,30 +22,39 @@ export function AchievementBadge({
   unlockedAt,
 }: AchievementBadgeProps) {
   const tooltip = [name, description].filter(Boolean).join(" — ");
+  const tierStyle = unlocked
+    ? TIER_STYLES[tier] ?? TIER_STYLES.BRONZE
+    : "border-edge bg-surface-2 opacity-50";
+
   return (
     <div
-      className={`flex flex-col items-center gap-1 rounded-lg border p-3 transition ${
-        unlocked
-          ? "border-amber-600/50 bg-amber-950/20"
-          : "border-slate-700 bg-slate-800/50 opacity-60"
+      className={`flex flex-col items-center gap-2 rounded-xl border p-4 transition-all ${tierStyle} ${
+        unlocked ? "hover:scale-[1.03] hover:shadow-lg hover:shadow-black/20" : ""
       }`}
       title={tooltip}
     >
       <span
-        className={`text-3xl ${unlocked ? "" : "grayscale opacity-70"}`}
+        className={`text-3xl transition-all ${
+          unlocked ? "drop-shadow-sm" : "grayscale opacity-50"
+        }`}
         aria-hidden
       >
         {icon ?? "🏆"}
       </span>
       <span
-        className={`text-center text-xs font-medium ${
-          unlocked ? "text-slate-200" : "text-slate-500"
+        className={`text-center font-display text-xs font-semibold ${
+          unlocked ? "text-ink" : "text-ink-muted"
         }`}
       >
         {name}
       </span>
+      {description && (
+        <span className="text-center text-[10px] leading-tight text-ink-muted">
+          {description}
+        </span>
+      )}
       {unlockedAt && (
-        <span className="text-[10px] text-slate-500">
+        <span className="font-display text-[10px] text-ink-faint">
           {new Date(unlockedAt).toLocaleDateString()}
         </span>
       )}

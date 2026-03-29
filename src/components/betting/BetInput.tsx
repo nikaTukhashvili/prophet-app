@@ -57,19 +57,30 @@ export function BetInput({
     }
   }
 
-  const presets = [10, 25, 50, 100, 250, 500, 1000].filter((p) => p <= userPoints);
+  const presets = [10, 25, 50, 100, 250, 500, 1000].filter(
+    (p) => p <= userPoints
+  );
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-lg border border-slate-700 bg-slate-800/50 p-4">
-      <h4 className="mb-3 font-medium text-slate-200">Place a bet</h4>
-      <p className="mb-3 text-sm text-slate-500">Balance: {userPoints} pts</p>
+    <form onSubmit={handleSubmit} className="card p-5">
+      <h4 className="font-display text-sm font-semibold uppercase tracking-wider text-ink-muted">
+        Place a bet
+      </h4>
+      <div className="mt-1 flex items-baseline gap-1.5">
+        <span className="text-sm text-ink-secondary">Balance:</span>
+        <span className="font-display text-sm font-bold text-ink">
+          {userPoints.toLocaleString()} pts
+        </span>
+      </div>
 
-      <div className="mb-3">
-        <label className="mb-1 block text-sm text-slate-400">Outcome</label>
+      <div className="mt-4">
+        <label className="mb-1.5 block font-display text-xs font-semibold uppercase tracking-wider text-ink-muted">
+          Outcome
+        </label>
         <select
           value={optionId}
           onChange={(e) => setOptionId(e.target.value)}
-          className="w-full rounded border border-slate-600 bg-slate-900 px-3 py-2 text-slate-100"
+          className="input-field"
         >
           <option value="">Select...</option>
           {options.map((o) => (
@@ -80,23 +91,25 @@ export function BetInput({
         </select>
       </div>
 
-      <div className="mb-3">
-        <label className="mb-1 block text-sm text-slate-400">Amount</label>
+      <div className="mt-4">
+        <label className="mb-1.5 block font-display text-xs font-semibold uppercase tracking-wider text-ink-muted">
+          Amount
+        </label>
         <input
           type="number"
           min={minBet}
           max={userPoints}
           value={amount}
           onChange={(e) => setAmount(Number(e.target.value) || minBet)}
-          className="w-full rounded border border-slate-600 bg-slate-900 px-3 py-2 text-slate-100"
+          className="input-field"
         />
-        <div className="mt-1 flex flex-wrap gap-1">
+        <div className="mt-2 flex flex-wrap gap-1.5">
           {presets.map((p) => (
             <button
               key={p}
               type="button"
               onClick={() => setAmount(p)}
-              className="rounded bg-slate-700 px-2 py-1 text-xs text-slate-300 hover:bg-slate-600"
+              className="rounded-md border border-edge bg-surface-3 px-2.5 py-1 font-display text-xs font-medium text-ink-secondary transition-colors hover:border-edge-light hover:text-ink"
             >
               {p}
             </button>
@@ -104,13 +117,13 @@ export function BetInput({
         </div>
       </div>
 
-      {error && <p className="mb-2 text-sm text-red-400">{error}</p>}
+      {error && (
+        <div className="mt-3 rounded-lg bg-danger/10 px-3 py-2 text-sm text-danger">
+          {error}
+        </div>
+      )}
 
-      <button
-        type="submit"
-        disabled={loading}
-        className="w-full rounded bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 disabled:opacity-50"
-      >
+      <button type="submit" disabled={loading} className="btn-primary mt-5 w-full">
         {loading ? "Placing..." : "Place bet"}
       </button>
     </form>

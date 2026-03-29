@@ -60,38 +60,46 @@ export function UserRow({ user }: { user: User }) {
   }
 
   return (
-    <tr className="border-b border-slate-700/50">
-      <td className="px-4 py-3 text-slate-100">{user.displayName}</td>
-      <td className="px-4 py-3 text-slate-400">{user.email}</td>
-      <td className="px-4 py-3">
-        <span className={`rounded px-2 py-0.5 text-xs ${user.role === "ADMIN" ? "bg-amber-900/50 text-amber-400" : "bg-slate-700 text-slate-400"}`}>
+    <tr className="border-b border-edge/50 transition-colors hover:bg-surface-2/50">
+      <td className="px-4 py-3.5 font-medium text-ink">{user.displayName}</td>
+      <td className="px-4 py-3.5 text-ink-secondary">{user.email}</td>
+      <td className="px-4 py-3.5">
+        <span
+          className={
+            user.role === "ADMIN"
+              ? "badge bg-gold/15 text-gold"
+              : "badge-neutral"
+          }
+        >
           {user.role}
         </span>
       </td>
-      <td className="px-4 py-3 text-slate-300">{points}</td>
-      <td className="px-4 py-3 text-slate-500">
+      <td className="px-4 py-3.5 font-display font-medium text-ink">
+        {points.toLocaleString()}
+      </td>
+      <td className="px-4 py-3.5 text-ink-muted">
         {new Date(user.createdAt).toLocaleDateString()}
       </td>
-      <td className="px-4 py-3">
+      <td className="px-4 py-3.5">
         <div className="flex items-center gap-2">
           <input
             type="number"
             value={adjustAmount}
             onChange={(e) => setAdjustAmount(e.target.value)}
             placeholder="±pts"
-            className="w-20 rounded border border-slate-600 bg-slate-900 px-2 py-1 text-slate-100"
+            className="input-field w-20 py-1.5 text-xs"
           />
           <button
             onClick={() => adjustPoints(Number(adjustAmount) || 0)}
             disabled={loading}
-            className="rounded bg-slate-600 px-2 py-1 text-xs text-slate-100 hover:bg-slate-500 disabled:opacity-50"
+            className="btn-secondary px-2.5 py-1.5 text-xs"
           >
             Adjust
           </button>
           <button
             onClick={changeRole}
             disabled={loading}
-            className="rounded bg-slate-600 px-2 py-1 text-xs text-slate-100 hover:bg-slate-500 disabled:opacity-50"
+            className="btn-secondary px-2.5 py-1.5 text-xs"
           >
             {user.role === "ADMIN" ? "Demote" : "Promote"}
           </button>

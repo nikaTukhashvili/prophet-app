@@ -54,27 +54,37 @@ export function CommentSection({
   const isLoading = comments === undefined;
 
   return (
-    <div className="rounded-lg border border-slate-700 bg-slate-800/50 p-4">
-      <div className="mb-4 flex items-center justify-between">
-        <h3 className="font-medium text-slate-200">Comments</h3>
-        <div className="flex gap-2 text-sm">
+    <div className="card p-5 sm:p-6">
+      <div className="mb-5 flex items-center justify-between">
+        <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-ink-muted">
+          Comments
+        </h3>
+        <div className="flex gap-1">
           <button
             type="button"
             onClick={() => setSort("newest")}
-            className={sort === "newest" ? "text-slate-200" : "text-slate-500 hover:text-slate-300"}
+            className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+              sort === "newest"
+                ? "bg-surface-4 text-ink"
+                : "text-ink-muted hover:text-ink-secondary"
+            }`}
           >
             Newest
           </button>
-          <span className="text-slate-600">|</span>
           <button
             type="button"
             onClick={() => setSort("oldest")}
-            className={sort === "oldest" ? "text-slate-200" : "text-slate-500 hover:text-slate-300"}
+            className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+              sort === "oldest"
+                ? "bg-surface-4 text-ink"
+                : "text-ink-muted hover:text-ink-secondary"
+            }`}
           >
             Oldest
           </button>
         </div>
       </div>
+
       {currentUserId ? (
         <CommentForm
           eventId={eventId}
@@ -82,15 +92,28 @@ export function CommentSection({
           placeholder="Add a comment..."
         />
       ) : (
-        <p className="rounded border border-slate-700 bg-slate-900/50 p-3 text-sm text-slate-500">
+        <p className="rounded-lg border border-edge bg-surface-1/60 p-3 text-sm text-ink-muted">
           Sign in to comment.
         </p>
       )}
-      <div className="mt-6 border-t border-slate-700 pt-4">
+
+      <div className="mt-6 border-t border-edge pt-5">
         {isLoading ? (
-          <p className="text-sm text-slate-500">Loading comments...</p>
+          <div className="space-y-3">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="flex gap-3">
+                <div className="h-8 w-8 animate-pulse rounded-full bg-surface-4" />
+                <div className="flex-1 space-y-2">
+                  <div className="h-3 w-24 animate-pulse rounded bg-surface-4" />
+                  <div className="h-3 w-full animate-pulse rounded bg-surface-4" />
+                </div>
+              </div>
+            ))}
+          </div>
         ) : tree.length === 0 ? (
-          <p className="text-sm text-slate-500">No comments yet.</p>
+          <p className="py-4 text-center text-sm text-ink-muted">
+            No comments yet. Be the first.
+          </p>
         ) : (
           tree.map((comment) => (
             <CommentThread

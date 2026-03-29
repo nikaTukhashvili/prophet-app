@@ -6,6 +6,23 @@ import { formatDate } from "@/lib/utils";
 import { Header } from "@/components/layout/Header";
 import Link from "next/link";
 
+function BetResultBadge({ result, payout }: { result: string; payout: number }) {
+  const cls =
+    result === "PENDING"
+      ? "badge-pending"
+      : result === "WON"
+        ? "badge-won"
+        : result === "LOST"
+          ? "badge-lost"
+          : "badge-neutral";
+  return (
+    <span className={cls}>
+      {result}
+      {result === "WON" && payout > 0 && ` +${payout}`}
+    </span>
+  );
+}
+
 export default async function MyBetsPage() {
   const session = await getServerSession(authOptions);
   if (!session?.user?.id) redirect("/login");
@@ -22,46 +39,46 @@ export default async function MyBetsPage() {
   return (
     <div className="min-h-screen">
       <Header />
-      <main className="mx-auto max-w-4xl px-4 py-6">
-        <h1 className="mb-6 text-2xl font-bold text-slate-100">My Bets</h1>
+      <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+        <h1 className="page-title mb-2">My Bets</h1>
+        <p className="mb-8 text-sm text-ink-secondary">
+          Track your predictions and results
+        </p>
 
         {bets.length === 0 ? (
-          <p className="text-slate-500">
-            No bets yet.{" "}
-            <Link href="/" className="text-blue-400 hover:underline">
+          <div className="card flex flex-col items-center py-16 text-center">
+            <p className="text-ink-muted">No bets yet</p>
+            <Link href="/" className="btn-primary mt-4">
               Browse markets
             </Link>
-          </p>
+          </div>
         ) : (
-          <div className="space-y-4">
-            {bets.map((bet) => (
+          <div className="space-y-3">
+            {bets.map((bet, i) => (
               <Link
                 key={bet.id}
                 href={`/events/${bet.eventId}`}
-                className="block rounded-lg border border-slate-700 bg-slate-800/50 p-4 transition hover:border-slate-600"
+                className="card-hover block animate-slide-up p-4 sm:p-5"
+                style={{
+                  animationDelay: `${i * 30}ms`,
+                  animationFillMode: "both",
+                }}
               >
-                <div className="flex items-start justify-between">
-                  <div>
-                    <h3 className="font-medium text-slate-100">{bet.event.title}</h3>
-                    <p className="mt-1 text-sm text-slate-500">
-                      {bet.option.label} • {bet.amount} pts
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <h3 className="font-display text-[15px] font-semibold text-ink">
+                      {bet.event.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm text-ink-muted">
+                      <span className="text-ink-secondary">{bet.option.label}</span>
+                      <span className="mx-1.5 text-ink-faint">·</span>
+                      <span className="font-medium">{bet.amount} pts</span>
                     </p>
-                    <p className="text-xs text-slate-600">{formatDate(bet.createdAt)}</p>
+                    <p className="mt-1 text-xs text-ink-faint">
+                      {formatDate(bet.createdAt)}
+                    </p>
                   </div>
-                  <span
-                    className={`rounded px-2 py-0.5 text-xs font-medium ${
-                      bet.result === "PENDING"
-                        ? "bg-amber-900/50 text-amber-400"
-                        : bet.result === "WON"
-                          ? "bg-emerald-900/50 text-emerald-400"
-                          : bet.result === "LOST"
-                            ? "bg-red-900/50 text-red-400"
-                            : "bg-slate-600 text-slate-400"
-                    }`}
-                  >
-                    {bet.result}
-                    {bet.result === "WON" && bet.payout > 0 && ` +${bet.payout}`}
-                  </span>
+                  <BetResultBadge result={bet.result} payout={bet.payout} />
                 </div>
               </Link>
             ))}

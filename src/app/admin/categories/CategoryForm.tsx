@@ -14,7 +14,12 @@ export function CategoryForm() {
   function handleNameChange(v: string) {
     setName(v);
     if (!slug || slug === name.toLowerCase().replace(/\s+/g, "-")) {
-      setSlug(v.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, ""));
+      setSlug(
+        v
+          .toLowerCase()
+          .replace(/\s+/g, "-")
+          .replace(/[^a-z0-9-]/g, "")
+      );
     }
   }
 
@@ -26,7 +31,11 @@ export function CategoryForm() {
       const res = await fetch("/api/admin/categories", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, slug: slug || name.toLowerCase().replace(/\s+/g, "-"), icon: icon || undefined }),
+        body: JSON.stringify({
+          name,
+          slug: slug || name.toLowerCase().replace(/\s+/g, "-"),
+          icon: icon || undefined,
+        }),
       });
       const data = await res.json();
       if (res.ok) {
@@ -43,42 +52,49 @@ export function CategoryForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-wrap items-end gap-4">
+    <form
+      onSubmit={handleSubmit}
+      className="card flex flex-wrap items-end gap-4 p-5"
+    >
       <div>
-        <label className="mb-1 block text-sm text-slate-400">Name</label>
+        <label className="mb-1.5 block font-display text-xs font-semibold uppercase tracking-wider text-ink-muted">
+          Name
+        </label>
         <input
           value={name}
           onChange={(e) => handleNameChange(e.target.value)}
-          className="rounded border border-slate-600 bg-slate-900 px-3 py-2 text-slate-100"
+          className="input-field"
           required
         />
       </div>
       <div>
-        <label className="mb-1 block text-sm text-slate-400">Slug</label>
+        <label className="mb-1.5 block font-display text-xs font-semibold uppercase tracking-wider text-ink-muted">
+          Slug
+        </label>
         <input
           value={slug}
           onChange={(e) => setSlug(e.target.value)}
-          className="rounded border border-slate-600 bg-slate-900 px-3 py-2 text-slate-100"
+          className="input-field"
           placeholder="url-friendly"
         />
       </div>
       <div>
-        <label className="mb-1 block text-sm text-slate-400">Icon (emoji)</label>
+        <label className="mb-1.5 block font-display text-xs font-semibold uppercase tracking-wider text-ink-muted">
+          Icon
+        </label>
         <input
           value={icon}
           onChange={(e) => setIcon(e.target.value)}
-          className="w-16 rounded border border-slate-600 bg-slate-900 px-3 py-2 text-slate-100"
+          className="input-field w-16"
           placeholder="⚽"
         />
       </div>
-      <button
-        type="submit"
-        disabled={loading}
-        className="rounded bg-blue-600 px-4 py-2 text-sm text-white hover:bg-blue-700 disabled:opacity-50"
-      >
+      <button type="submit" disabled={loading} className="btn-primary">
         {loading ? "..." : "Add"}
       </button>
-      {error && <p className="text-red-400">{error}</p>}
+      {error && (
+        <p className="w-full text-sm text-danger">{error}</p>
+      )}
     </form>
   );
 }

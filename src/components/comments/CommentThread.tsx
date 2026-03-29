@@ -70,7 +70,9 @@ export function CommentThread({
   async function handleDelete() {
     if (!confirm("Delete this comment?")) return;
     try {
-      const res = await fetch(`/api/comments/${comment.id}`, { method: "DELETE" });
+      const res = await fetch(`/api/comments/${comment.id}`, {
+        method: "DELETE",
+      });
       if (!res.ok) throw new Error("Failed to delete");
       onRefresh();
     } catch {
@@ -79,9 +81,11 @@ export function CommentThread({
   }
 
   return (
-    <div className={depth > 0 ? "ml-6 border-l-2 border-slate-700 pl-4" : ""}>
+    <div
+      className={depth > 0 ? "ml-5 border-l-2 border-edge/50 pl-4" : ""}
+    >
       <div className="flex gap-3 py-3">
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-600 text-sm font-medium text-slate-300">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-4 font-display text-xs font-semibold text-ink-secondary">
           {comment.user.avatarUrl ? (
             <img
               src={comment.user.avatarUrl}
@@ -94,24 +98,26 @@ export function CommentThread({
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2 text-sm">
-            <span className="font-medium text-slate-200">
+            <span className="font-display font-semibold text-ink">
               {comment.user.displayName}
             </span>
-            <span className="text-slate-500">{formatDate(comment.createdAt)}</span>
+            <span className="text-xs text-ink-faint">
+              {formatDate(comment.createdAt)}
+            </span>
           </div>
           {editing ? (
-            <div className="mt-1">
+            <div className="mt-2">
               <textarea
                 value={editContent}
                 onChange={(e) => setEditContent(e.target.value)}
                 rows={2}
-                className="w-full resize-y rounded border border-slate-600 bg-slate-800 px-2 py-1 text-sm text-slate-100"
+                className="input-field resize-y"
               />
-              <div className="mt-1 flex gap-2">
+              <div className="mt-1.5 flex gap-2">
                 <button
                   type="button"
                   onClick={handleEdit}
-                  className="text-sm text-blue-400 hover:underline"
+                  className="text-sm font-medium text-accent hover:text-accent/80"
                 >
                   Save
                 </button>
@@ -121,24 +127,24 @@ export function CommentThread({
                     setEditing(false);
                     setEditContent(comment.content);
                   }}
-                  className="text-sm text-slate-500 hover:underline"
+                  className="text-sm text-ink-muted hover:text-ink-secondary"
                 >
                   Cancel
                 </button>
               </div>
             </div>
           ) : (
-            <p className="mt-0.5 whitespace-pre-wrap text-sm text-slate-300">
+            <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-ink-secondary">
               {comment.content}
             </p>
           )}
           {!editing && (allowEdit || allowDelete || canReply) && (
-            <div className="mt-1 flex gap-3 text-xs text-slate-500">
+            <div className="mt-1.5 flex gap-3 text-xs text-ink-muted">
               {canReply && (
                 <button
                   type="button"
                   onClick={() => setShowReply((s) => !s)}
-                  className="hover:text-slate-300"
+                  className="font-medium hover:text-ink-secondary"
                 >
                   Reply
                 </button>
@@ -147,7 +153,7 @@ export function CommentThread({
                 <button
                   type="button"
                   onClick={() => setEditing(true)}
-                  className="hover:text-slate-300"
+                  className="hover:text-ink-secondary"
                 >
                   Edit
                 </button>
@@ -156,7 +162,7 @@ export function CommentThread({
                 <button
                   type="button"
                   onClick={handleDelete}
-                  className="hover:text-red-400"
+                  className="hover:text-danger"
                 >
                   Delete
                 </button>

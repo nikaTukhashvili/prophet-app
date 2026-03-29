@@ -55,15 +55,17 @@ export function CommentForm({
         onChange={(e) => setContent(e.target.value)}
         placeholder={placeholder}
         rows={2}
-        className="w-full resize-y rounded border border-slate-600 bg-slate-800 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-slate-500 focus:outline-none"
+        className="input-field resize-y"
         disabled={loading}
       />
-      {error && <p className="mt-1 text-sm text-red-400">{error}</p>}
+      {error && (
+        <p className="mt-1 text-sm text-danger">{error}</p>
+      )}
       <div className="mt-2 flex gap-2">
         <button
           type="submit"
           disabled={loading || !content.trim()}
-          className="rounded bg-slate-600 px-3 py-1.5 text-sm text-slate-200 hover:bg-slate-500 disabled:opacity-50"
+          className="btn-secondary text-xs"
         >
           {loading ? "Posting..." : parentId ? "Reply" : "Post"}
         </button>
@@ -71,7 +73,7 @@ export function CommentForm({
           <button
             type="button"
             onClick={onCancel}
-            className="rounded border border-slate-600 px-3 py-1.5 text-sm text-slate-400 hover:bg-slate-800"
+            className="btn-ghost text-xs text-ink-muted"
           >
             Cancel
           </button>

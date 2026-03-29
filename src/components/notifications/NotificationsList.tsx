@@ -46,20 +46,23 @@ export function NotificationsList({
 
   if (initialNotifications.length === 0) {
     return (
-      <p className="rounded-lg border border-slate-700 bg-slate-800/50 p-6 text-center text-slate-500">
-        No notifications yet.
-      </p>
+      <div className="card flex flex-col items-center py-16 text-center">
+        <svg className="mb-3 h-8 w-8 text-ink-faint" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+        </svg>
+        <p className="text-ink-muted">No notifications yet.</p>
+      </div>
     );
   }
 
   return (
-    <div className="space-y-1">
+    <div className="space-y-2">
       {unreadCount > 0 && (
         <div className="mb-4 flex justify-end">
           <button
             type="button"
             onClick={markAllRead}
-            className="text-sm text-blue-400 hover:underline"
+            className="text-sm font-medium text-accent hover:text-accent/80"
           >
             Mark all as read
           </button>
@@ -68,17 +71,19 @@ export function NotificationsList({
       {initialNotifications.map((n) => {
         const content = (
           <>
-            <p className="font-medium">{n.title}</p>
-            {n.body && <p className="mt-1 text-sm text-slate-500">{n.body}</p>}
-            <p className="mt-1 text-xs text-slate-600">
+            <p className="font-display text-sm font-medium">{n.title}</p>
+            {n.body && (
+              <p className="mt-1 text-sm text-ink-muted">{n.body}</p>
+            )}
+            <p className="mt-1.5 text-xs text-ink-faint">
               {formatDate(n.createdAt)}
             </p>
           </>
         );
-        const className = `block rounded-lg border p-4 transition ${
+        const className = `card-hover block p-4 ${
           n.isRead
-            ? "border-slate-700 bg-slate-800/50 text-slate-400"
-            : "border-slate-600 bg-slate-700/30 text-slate-200"
+            ? "text-ink-secondary"
+            : "border-l-2 !border-l-accent bg-accent/5 text-ink"
         }`;
         if (n.link) {
           return (
@@ -98,7 +103,9 @@ export function NotificationsList({
             role="button"
             tabIndex={0}
             onClick={() => !n.isRead && markAsRead(n.id)}
-            onKeyDown={(e) => e.key === "Enter" && !n.isRead && markAsRead(n.id)}
+            onKeyDown={(e) =>
+              e.key === "Enter" && !n.isRead && markAsRead(n.id)
+            }
             className={className}
           >
             {content}

@@ -39,16 +39,23 @@ export function PurchasePoints({ onSuccess }: { onSuccess?: () => void }) {
   }
 
   return (
-    <div className="rounded-lg border border-slate-700 bg-slate-800/50 p-4">
-      <h3 className="font-medium text-slate-200">Buy points</h3>
-      <p className="mt-1 text-sm text-slate-500">
-        Purchased points are tracked separately and reduce your leaderboard rating
-        (rating = earnings ÷ wagered, with purchased points subtracted from wagered).
-        Use them to play more without affecting your &quot;organic&quot; rank.
+    <div className="card p-5">
+      <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-ink-muted">
+        Buy points
+      </h3>
+      <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
+        Purchased points are tracked separately and reduce your leaderboard
+        rating. Use them to play more without affecting your organic rank.
       </p>
-      {error && <p className="mt-2 text-sm text-red-400">{error}</p>}
+      {error && (
+        <div className="mt-3 rounded-lg bg-danger/10 px-3 py-2 text-sm text-danger">
+          {error}
+        </div>
+      )}
       {success && (
-        <p className="mt-2 text-sm text-emerald-400">Points added to your balance.</p>
+        <div className="mt-3 rounded-lg bg-accent/10 px-3 py-2 text-sm text-accent">
+          Points added to your balance.
+        </div>
       )}
       <div className="mt-4 flex flex-wrap gap-2">
         {PACKS.map((pack) => (
@@ -57,7 +64,7 @@ export function PurchasePoints({ onSuccess }: { onSuccess?: () => void }) {
             type="button"
             onClick={() => handlePurchase(pack.amount)}
             disabled={loading}
-            className="rounded bg-slate-600 px-4 py-2 text-sm font-medium text-slate-200 hover:bg-slate-500 disabled:opacity-50"
+            className="btn-secondary"
           >
             {pack.label}
           </button>

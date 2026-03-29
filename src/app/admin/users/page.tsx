@@ -16,17 +16,17 @@ export default async function AdminUsersPage() {
 
   return (
     <div>
-      <h1 className="mb-6 text-2xl font-bold text-slate-100">Users</h1>
-      <div className="overflow-x-auto rounded-lg border border-slate-700">
+      <h1 className="page-title mb-8">Users</h1>
+      <div className="overflow-x-auto rounded-xl border border-edge">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-slate-700 bg-slate-800/50">
+          <thead className="border-b border-edge bg-surface-2">
             <tr>
-              <th className="px-4 py-3 text-slate-400">Name</th>
-              <th className="px-4 py-3 text-slate-400">Email</th>
-              <th className="px-4 py-3 text-slate-400">Role</th>
-              <th className="px-4 py-3 text-slate-400">Points</th>
-              <th className="px-4 py-3 text-slate-400">Joined</th>
-              <th className="px-4 py-3 text-slate-400">Actions</th>
+              <th className="table-header">Name</th>
+              <th className="table-header">Email</th>
+              <th className="table-header">Role</th>
+              <th className="table-header">Points</th>
+              <th className="table-header">Joined</th>
+              <th className="table-header">Actions</th>
             </tr>
           </thead>
           <tbody>

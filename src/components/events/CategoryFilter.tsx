@@ -12,14 +12,14 @@ export function CategoryFilter({ categories }: { categories: Category[] }) {
   const currentCategory = searchParams.get("categoryId");
 
   return (
-    <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-thin">
+    <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-thin">
       <Link
         href={pathname}
         className={cn(
-          "shrink-0 rounded-full px-4 py-2 text-sm font-medium transition",
+          "shrink-0 rounded-lg px-4 py-2 font-display text-sm font-medium transition-all",
           !currentCategory
-            ? "bg-blue-600 text-white"
-            : "bg-slate-800 text-slate-400 hover:bg-slate-700 hover:text-slate-200"
+            ? "bg-accent/15 text-accent"
+            : "bg-surface-3 text-ink-secondary hover:bg-surface-4 hover:text-ink"
         )}
       >
         All
@@ -29,13 +29,13 @@ export function CategoryFilter({ categories }: { categories: Category[] }) {
           key={cat.id}
           href={`${pathname}?categoryId=${cat.id}`}
           className={cn(
-            "shrink-0 rounded-full px-4 py-2 text-sm font-medium transition",
+            "shrink-0 rounded-lg px-4 py-2 font-display text-sm font-medium transition-all",
             currentCategory === cat.id
-              ? "bg-blue-600 text-white"
-              : "bg-slate-800 text-slate-400 hover:bg-slate-700 hover:text-slate-200"
+              ? "bg-accent/15 text-accent"
+              : "bg-surface-3 text-ink-secondary hover:bg-surface-4 hover:text-ink"
           )}
         >
-          {cat.icon && <span className="mr-1">{cat.icon}</span>}
+          {cat.icon && <span className="mr-1.5">{cat.icon}</span>}
           {cat.name}
         </Link>
       ))}
