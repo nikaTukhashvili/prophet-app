@@ -9,6 +9,7 @@ out
 # Build
 dist
 build
+*.tsbuildinfo
 
 # Env
 .env
@@ -24,6 +25,7 @@ pnpm-debug.log*
 # IDE
 .idea
 .vscode
+.claude/
 *.swp
 *.swo
 
